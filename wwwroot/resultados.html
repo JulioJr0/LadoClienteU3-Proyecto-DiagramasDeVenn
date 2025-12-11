@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - Diagrama de Venn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teachers:ital,wght@0,400..800;1,400..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Teachers", sans-serif;
+            font-size: 1rem;
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            grid-template-rows: 1fr;
+            align-items: end;
+            /* display: flex;
+            justify-content: space-between;
+            align-items: center; */
+        }
+
+        header h2 {
+            margin: 0;
+            grid-column: 2;
+            grid-row: 1;
+            color: #7366ff;
+            margin: 1rem;
+        }
+
+        header div {
+            grid-column: 1;
+            grid-row: 1;
+            color: rgb(60, 60, 175);
+            margin-left: 2rem;
+            padding: 15px 20px;
+        }
+        header div:hover{
+            background-color: #e2e6ff;
+            cursor: pointer;
+        }
+
+        header label {
+            margin-left: 10px;
+            font-size: 2rem;
+            font-weight: 500;
+        }
+        header label{
+            cursor: pointer;
+        }
+
+        main {
+            /* height: calc(100vh-); */
+            background: linear-gradient(135deg, #ede6ff 0%, #fff5fc 100%);
+            flex-grow: 1;
+            display: flex;
+        }
+        main section{
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2rem;
+        }
+        main section div{
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            padding: 1rem;
+            gap: 0.7rem;
+        }
+        input{
+            border: 1px solid rgb(165, 165, 165);
+            font-family: "Teachers";
+            font-size: 1rem;
+            padding: 0.5rem;
+        }
+        #inputA{
+            outline-color: rgb(0, 13, 159);
+        }
+        #inputB{
+            outline-color: purple;
+        }
+        button{
+            padding: 10px 0;
+            background-color: #6527f7;
+            color: white;
+            font-size: 1rem;
+            font-family: "Teachers";
+            font-weight: 500;
+            box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+        }
+        button i{
+            margin-right: 0.5rem;
+        }
+        p{
+            margin: 0;
+        }
+        section div p{
+            color: rgb(54, 65, 83);
+        }
+        .negrita{
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: rgb(49, 44, 133);
+        }
+        .errores{
+            /* display: none; */
+            opacity: 0;
+            color: rgb(193, 0, 7);
+            background-color: rgb(255, 212, 213);
+            padding: 1rem;
+            font-weight: 420;
+        }
+        button:disabled{
+        background-color: #f0f0f0;
+        color: #999;
+        cursor: not-allowed;
+        }
+        #conjuntoA{
+            background-color: rgb(238, 242, 255);
+        }
+        #conjuntoB{
+            background-color: rgb(250, 245, 255);
+        }
+        .contenedor-derecha{
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin: 2rem;
+            flex-grow: 1;
+        }
+        .contenedor-derecha .item{
+            background-color: white;
+            padding: 1rem;
+            gap: 0.7rem;
+        }
+        .contenedor-derecha .item div{
+            padding: 1rem;
+        }
+        .item img{
+            display: block;
+            margin: 0 auto;
+            width: 60%;
+        }
+        /* Clase	Tamaño	Descripción
+        fa-xs	Extra Pequeño	
+        fa-sm	Pequeño	
+        fa-lg	Grande (aprox. 33% más grande que el tamaño base)	
+        fa-2x	Doble de tamaño	
+        fa-3x	Triple de tamaño	
+        fa-5x	5 veces el tamaño	
+        fa-10x	10 veces el tamaño */
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>Operaciones de Conjuntos</h2>
+        <div>
+            <i class="fa-solid fa-house fa-2x"></i><label>Inicio</label>
+        </div>
+    </header>
+    <main>
+        <section>
+            <div>
+                <p class="negrita">Ingresa tus datos</p>
+                <p>Conjunto A</p>
+                <input id="inputA" type="text" placeholder="Ej. 1, 2, 3, 4, a, b">
+                <p>Puedes separar los elementos con comas o espacios</p>
+
+                <p>Conjunto B</p>
+                <input id="inputB" type="text" placeholder="Ej. 4, a, b, c, d, e">
+                <p>Puedes separar los elementos con comas o espacios</p>
+
+                <p class="errores" id="mensajeError">Por favor ingresa solo números y letras separados por comas</p>
+                <button><i class="fa-solid fa-play fa-lg"></i>Generar Diagramas</button><!--Está en gris y desactivado-->
+            <!-- <i class="fa-solid fa-spinner fa-spin-pulse"></i> -->
+            </div>
+            <!--Esto se crea al dar click-->
+            <div>
+                <p class="negrita">Conjuntos Ingresados</p>
+                <div id="conjuntoA">
+                    <p>Conjunto A</p>
+                    <p id="mostrarConjuntoA">{1, 2, 3, 4, 5}</p>
+                </div>
+                <div id="conjuntoB">
+                    <p>Conjunto B</p>
+                    <p id="mostrarConjuntoB">{1, 2, 3, 4, 5}</p>
+                </div>
+            </div>
+        </section>
+        <div class="contenedor-derecha">
+            <div id="div1" class="item">
+                <p class="negrita">Unión (A ∪ B)</p>
+                <!-- ∩-->
+                <img id="imgUnion">
+                <div id="div1">
+                    <p>Resultado</p>
+                    <p id="resultadoUnion"></p>
+                </div>
+            </div>
+            <div id="div2" class="item">
+                <p class="negrita">Unión (A ∩ B)</p>
+                <!-- ∩-->
+                <img id="imgInterseccion">
+                <div id="div2">
+                    <p>Resultado</p>
+                    <p id="resultadoInterseccion"></p>
+                </div>
+            </div>
+            <div id="div3" class="item">
+                <p class="negrita">Unión (A - B)</p>
+                <!-- ∩-->
+                <img id="imgDiferenciaA_B">
+                <div id="div3">
+                    <p>Resultado</p>
+                    <p id="resultadoDiferenciaA_B"></p>
+                </div>
+            </div>
+            <div id="div4" class="item">
+                <p class="negrita">Unión (B - A)</p>
+                <!-- ∩-->
+                <img id="imgDiferenciaB_A">
+                <div id="div4">
+                    <p>Resultado</p>
+                    <p id="resultadoDiferenciaB_A"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script defer>
+
+        document.querySelector("header div").addEventListener("click", function(){
+            window.location.href = "index.html";
+        });
+        //ordenar
+        const formatSet = (list) => {
+            const sortedList = [...list].sort();
+            return `{${sortedList.join(", ")}}`;
+        };
+
+        const inputA = document.getElementById("inputA");
+        const inputB = document.getElementById("inputB");
+        const btnGenerar = document.querySelector("button");
+        const mensajeError = document.getElementById("mensajeError");
+
+        const mostrarConjuntoA = document.getElementById("mostrarConjuntoA");
+        const mostrarConjuntoB = document.getElementById("mostrarConjuntoB");
+
+        const divConjuntosIngresados = document.querySelector("section > div:nth-child(2)");
+        const contenedorDerecha = document.querySelector(".contenedor-derecha");
+
+        const imgUnion = document.getElementById("imgUnion");
+        const imgInterseccion = document.getElementById("imgInterseccion");
+        const imgDiferenciaA_B = document.getElementById("imgDiferenciaA_B");
+        const imgDiferenciaB_A = document.getElementById("imgDiferenciaB_A");
+
+        divConjuntosIngresados.style.display = "none";
+        contenedorDerecha.style.display = "none";
+
+        function checkInputs() {
+            const valueA = inputA.value.trim();
+            const valueB = inputB.value.trim();
+            btnGenerar.disabled = !(valueA.length > 0 && valueB.length > 0);
+            mensajeError.style.opacity = "0";
+        }
+        inputA.addEventListener("input", checkInputs);
+        inputB.addEventListener("input", checkInputs);
+        async function generarDiagramas() {
+            btnGenerar.disabled = true;
+            const A_raw = inputA.value.trim();
+            const B_raw = inputB.value.trim();
+            const limpiar = (raw) => raw
+                .replace(/\s+/g, ',')
+                .split(",")
+                .map(item => item.trim())
+                .filter(item => item.length > 0);
+            const conjuntoA = limpiar(A_raw);
+            const conjuntoB = limpiar(B_raw);
+            const json = {
+                conjuntoA: conjuntoA,
+                conjuntoB: conjuntoB
+            };
+            try {
+                const response = await fetch("api/Venn", {
+                    method: "post",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(json)
+                });
+                if (response.ok) {
+                    const resultados = await response.json();
+                    mostrarConjuntoA.textContent = formatSet(conjuntoA);
+                    mostrarConjuntoB.textContent = formatSet(conjuntoB);
+
+                    document.getElementById("resultadoUnion").textContent = formatSet(resultados.union);
+                    document.getElementById("resultadoInterseccion").textContent = formatSet(resultados.interseccion);
+                    document.getElementById("resultadoDiferenciaA_B").textContent = formatSet(resultados.diferenciaA_B);
+                    document.getElementById("resultadoDiferenciaB_A").textContent = formatSet(resultados.diferenciaB_A);
+
+                    divConjuntosIngresados.style.display = "flex";
+                    contenedorDerecha.style.display = "grid";
+                    if (resultados.union.length === 0) {
+                        imgUnion.src = "images/vacio.png";
+                        document.getElementById("div1").style.color = "#bd0003";
+                    } else {
+                        imgUnion.src = "images/union.png";
+                    }
+
+                    //intersección
+                    if (resultados.interseccion.length === 0) {
+                        imgInterseccion.src = "images/vacio.png";
+                        document.getElementById("div2").style.color = "#bd0003";
+                    } else {
+                        imgInterseccion.src = "images/intersecion2.png";
+                    }
+
+                    //diferencia A - B
+                    if (resultados.diferenciaA_B.length === 0) {
+                        imgDiferenciaA_B.src = "images/vacio.png";
+                        document.getElementById("div3").style.color = "#bd0003";
+                    } else {
+                        imgDiferenciaA_B.src = "images/diferenciaA-B.png";
+                    }
+
+                    //diferencia B - A
+                    if (resultados.diferenciaB_A.length === 0) {
+                        imgDiferenciaB_A.src = "images/vacio.png";
+                        document.getElementById("div4").style.color = "#bd0003";
+                    } else {
+                        imgDiferenciaB_A.src = "images/diferenciaB-A.png";
+                    }
+                    
+                    document.querySelector(".item:nth-child(1) .negrita").textContent = "Unión (A ∪ B)";
+                    document.querySelector(".item:nth-child(2) .negrita").textContent = "Intersección (A ∩ B)";
+                    document.querySelector(".item:nth-child(3) .negrita").textContent = "Diferencia (A \\ B)";
+                    document.querySelector(".item:nth-child(4) .negrita").textContent = "Diferencia (B \\ A)";
+                } else {
+                    mensajeError.textContent = `Error del servidor: ${response.statusText} (${response.status}).`;
+                    mensajeError.style.opacity = "1";
+                }
+            } catch (error) {
+                mensajeError.textContent = "Error de conexión: No se pudo obtener la respuesta de la api.";
+                mensajeError.style.opacity = "1";
+            } finally {
+                checkInputs();
+            }
+        }
+        btnGenerar.addEventListener("click", generarDiagramas);
+        document.querySelector("header div").addEventListener("click", function () {
+            window.location.href = "index.html";
+        });
+        checkInputs();
+    </script>
+</body>
+</html>
